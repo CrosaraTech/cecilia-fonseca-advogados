@@ -41,18 +41,15 @@ cecilia-fonseca-advogados/
 ├── CLAUDE.md          ← este arquivo
 └── assets/
     └── fotos/
-        ├── IMG_1491.PNG  → hero card (Cecília, braços cruzados, escritório)
-        ├── IMG_1492.PNG  → contact section bg (retrato vertical)
-        ├── IMG_1493.PNG  → proof section bg (Cecília sorrindo)
-        ├── IMG_1494.PNG  → about section bg (pose pensativa)
-        ├── IMG_1495.PNG  → practice section bg (corpo inteiro, branco)
-        ├── IMG_1497.PNG  → process section bg (braços cruzados, outra pose)
-        ├── IMG_1499.PNG  → membership section bg (corpo inteiro, standing)
-        ├── IMG_1500.PNG  → faq section bg (similar 1499)
-        ├── IMG_1501.PNG  → (Torre Eiffel P&B — não usada ativamente)
-        ├── IMG_1502.PNG  → hero background (Torre Eiffel P&B com Cecília)
-        ├── Logo CF - Branca.PNG  → logo fundo claro (nav + footer)
-        └── Logo CF - Preta.PNG   → logo versão escura (não usada atualmente)
+        ├── IMG_1495.webp → practice section (foto lateral no <img>)
+        ├── IMG_1499.webp → membership section bg (::before)
+        ├── IMG_1500.webp → faq section bg (::before)
+        ├── IMG_1502.webp → hero background (Torre Eiffel P&B com Cecília)
+        ├── Logo CF - Branca.webp → logo fundo claro (nav + footer)
+        └── (PNGs originais e demais IMG_*.webp ficam como fonte, sem uso ativo)
+
+    assets/favicon.png    → favicon (gerado da Logo CF Branca, 256px)
+    assets/og-image.jpg   → imagem Open Graph (hero redimensionado, ~210KB)
 ```
 
 ---
@@ -120,14 +117,14 @@ git -C /home/jpfm2912/projetos/claude/cecilia-fonseca-advogados push
 
 | Seção | Classe | Foto de fundo | Cor base | Posição foto |
 |---|---|---|---|---|
-| Hero | `.hero-section` | IMG_1502 (Torre Eiffel) | Escuro | Full bg |
-| Como atendemos | `.proof-section` | IMG_1493 | Creme | Direita |
-| Áreas de atuação | `.practice-section` | IMG_1495 | Branco | Direita |
-| Como funciona | `.process-section` | IMG_1497 | Escuro | Direita |
-| O atendimento inclui | `.membership-section` | IMG_1499 | Escuro | Direita |
-| Sobre | `.about-section` | IMG_1494 | Creme | Direita |
-| FAQ | `.faq-section` | IMG_1500 | Branco | Direita |
-| Contato | `.contact-section` | IMG_1492 | Creme | Esquerda |
+| Hero | `.hero-section` | IMG_1502 (Torre Eiffel) | Escuro | Full bg (`<img>`) |
+| Como atendemos | `.proof-section` | — (marca d'água "CF" no `::before`) | Creme | — |
+| Áreas de atuação | `.practice-section` | IMG_1495 (`<img>` lateral) | Creme claro | Direita |
+| Como funciona | `.process-section` | — (gradientes radiais) | Escuro | — |
+| O atendimento inclui | `.membership-section` | IMG_1499 (`::before`) | Creme escuro | Direita |
+| Sobre | `.about-section` | — (marca d'água "CF" no `::before`) | Escuro | — |
+| FAQ | `.faq-section` | IMG_1500 (`::before`) | Creme claro | Direita |
+| Contato | `.contact-section` | — | Creme | — |
 
 ---
 
@@ -142,7 +139,8 @@ git -C /home/jpfm2912/projetos/claude/cecilia-fonseca-advogados push
 
 - [ ] Ajustar cores de fundo das seções (mencionado pelo usuário como próximo passo)
 - [ ] Adicionar depoimentos de clientes
-- [ ] Adicionar número OAB
-- [ ] Meta tags Open Graph para compartilhamento social
-- [ ] Favicon com a logo CF
-- [ ] Otimizar tamanho das imagens PNG (são muito pesadas — 2MB+ cada)
+- [x] Adicionar número OAB (OAB/GO 20.963 · OAB/TO 4.208 — seção Sobre e footer)
+- [x] Meta tags Open Graph (`og-image.jpg` gerado do hero)
+- [x] Favicon com a logo CF (`assets/favicon.png`)
+- [ ] Otimizar tamanho das imagens PNG (são muito pesadas — 2MB+ cada; as .webp já são as usadas no site)
+- [ ] Validar com a Cecília o destaque "+1.000 casos resolvidos" frente ao Provimento 205/2021 da OAB (publicidade)

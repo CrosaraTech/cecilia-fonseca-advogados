@@ -82,6 +82,25 @@
   function goNext() { goTo(currentIndex + 1); }
   function goPrev() { goTo(currentIndex - 1); }
 
+  // Se a janela for redimensionada para largura mobile depois do load,
+  // desliga o fullpage e volta ao scroll nativo com todo conteúdo visível.
+  function disableFullpage() {
+    if (!useFullpage) return;
+    useFullpage = false;
+    document.body.classList.add("native-scroll");
+    sections.forEach(function (s) {
+      s.classList.remove("section-exit", "section-exit--back");
+      s.classList.add("is-active");
+    });
+    document.querySelectorAll(".reveal, .reveal-left, .reveal-right").forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+    window.removeEventListener("wheel", handleWheel);
+    window.removeEventListener("touchstart", handleTouchStart);
+    window.removeEventListener("touchend", handleTouchEnd);
+    setHeaderHidden(false);
+  }
+
   // Com zoom alto a seção pode ser maior que a tela: antes de trocar de
   // seção, o scroll nativo corre até o fim do conteúdo dela.
   function overflowBelow() {
@@ -114,6 +133,7 @@
     menu.classList.remove("is-open");
     menuButton.classList.remove("is-open");
     menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Abrir menu");
     document.body.classList.remove("menu-open");
   }
 
@@ -122,6 +142,7 @@
     var isOpen = menu.classList.toggle("is-open");
     menuButton.classList.toggle("is-open", isOpen);
     menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
     document.body.classList.toggle("menu-open", isOpen);
     if (isOpen) setHeaderHidden(false);
   }
@@ -297,6 +318,7 @@
 
     window.addEventListener("resize", function () {
       if (window.innerWidth > 880) closeMenu();
+      else disableFullpage();
     }, { passive: true });
 
     processTabs.forEach(function (tab) {
